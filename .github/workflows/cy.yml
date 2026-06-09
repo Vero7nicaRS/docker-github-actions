@@ -1,0 +1,15 @@
+name: Docker con Github Actions
+on: 
+  push:
+    tags:
+      - 'release-seeded*' # Triggers only on release tags
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v3
+
+      - name: Configurar la imagen de Docker usando el fichero Dockerfile
+        run: docker build .
